@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Mobile: use the phone's real width, allow the notch area, no auto-zoom quirks -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10163A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Escape the Crumbling Cathedral</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="topbar" class="topbar hidden"><div class="inner">
+  <div class="timer" id="tbTimer" aria-label="Time left">--:--</div>
+  <div class="roof"><div class="lbl"><span>Roof strength</span><span id="roofPct">100%</span></div><div class="roofbar"><i id="roofFill" style="width:100%"></i></div></div>
+  <button class="iconbtn" id="muteBtn" type="button" aria-label="Turn sound off"></button>
+  <div class="slots" id="tbSlots" aria-label="Letters collected"></div>
+</div></div>
+<main class="wrap" id="app"></main>
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-live="assertive"><div class="box" id="overlayBox"></div></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/fx.js"></script>
+<script src="/player.js"></script>
+</body>
+</html>
