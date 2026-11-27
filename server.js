@@ -161,7 +161,22 @@ function maybeAllEscaped(room) {
 
 io.on('connection', (socket) => {
   // ----- Host -----
+  // A host screen only ever watches one room: leaving the old one (and closing it)
+  // stops its updates from flipping the projector back to the old leaderboard.
+  function leaveOldHostRoom(keepCode) {
+    const old = socket.data?.role === 'host' ? socket.data.code : null;
+    if (!old || old === keepCode) return;
+    socket.leave(`host:${old}`);
+    const room = rooms.get(old);
+    if (room) {
+      clearTimeout(room.timer);
+      for (const t of room.teams.values()) io.to(`team:${room.code}:${t.id}`).emit('player:kicked');
+      rooms.delete(old);
+    }
+  }
+
   socket.on('host:create', (_p, cb) => {
+    leaveOldHostRoom(null);
     const code = makeCode();
     const room = { createdAt: Date.now(), code, hostKey: rid(), status: 'lobby', teams: new Map(), durationS: 600, endsAt: null, startedAt: null, timer: null };
     rooms.set(code, room);
@@ -174,6 +189,7 @@ io.on('connection', (socket) => {
   socket.on('host:resume', ({ code, hostKey } = {}, cb) => {
     const room = rooms.get(String(code || '').toUpperCase());
     if (!room || room.hostKey !== hostKey) return cb && cb({ ok: false });
+    leaveOldHostRoom(room.code);
     socket.join(`host:${room.code}`);
     socket.data = { role: 'host', code: room.code };
     cb && cb({ ok: true, code: room.code });
