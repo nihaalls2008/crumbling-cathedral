@@ -319,7 +319,7 @@
       const seq = h('div', { class: 'seq', 'aria-live': 'polite' });
       const pool = h('div', { class: 'stack' });
       function draw() {
-        seq.replaceChildren(...(order.length ? order.map((sid, i) => h('div', { class: 'chip' }, `${i + 1}. ${steps.find((s) => s[0] === sid)[1]}`)) : [h('div', { class: 'muted small center', style: 'padding:8px' }, 'Tap the steps below in order, starting at the TOP of the building')]));
+        seq.replaceChildren(...(order.length ? [h('div', { class: 'muted small center' }, 'Tapped the wrong one? Tap it here to take it back.'), ...order.map((sid, i) => h('button', { class: 'chip', type: 'button', style: 'cursor:pointer;text-align:left;font:inherit;font-weight:700;width:100%;border:0;display:block', 'aria-label': `Remove step ${i + 1}: ${steps.find((s) => s[0] === sid)[1]}`, onclick: () => { FX.sound.click(); order = order.filter((x) => x !== sid); draw(); } }, `${i + 1}. ${steps.find((s) => s[0] === sid)[1]}`, h('span', { 'aria-hidden': 'true', style: 'float:right;opacity:.6;margin-left:10px' }, '✕')))] : [h('div', { class: 'muted small center', style: 'padding:8px' }, 'Tap the steps below in order, starting at the TOP of the building')]));
         pool.replaceChildren(...steps.filter((s) => !order.includes(s[0])).map(([sid, label]) => h('button', { class: 'opt', type: 'button', onclick: () => { FX.sound.click(); order.push(sid); draw(); } }, label)));
       }
       draw();

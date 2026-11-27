@@ -30,6 +30,7 @@
   }
   socket.on('connect', () => { if (saved) socket.emit('host:resume', saved, (r) => { if (!r.ok) create(); }); else create(); });
   socket.on('host:state', (st) => {
+    if (saved && st.code !== saved.code) return; // ignore any leftover updates from an old room
     S = st; offset = st.serverNow - Date.now();
     if (prevStatus === 'lobby' && st.status === 'running') FX.sound.start();
     for (const t of st.teams) if (t.escaped && !prevEscaped.has(t.id)) { FX.sound.win(); FX.confetti(120); }
